@@ -12,6 +12,6 @@
   },
   "license": "GPL-3.0",
   "devDependencies": {
-    "@biomejs/biome": "^2.5.3"
+    "@biomejs/biome": "^2.5.11"
   }
 }
