@@ -585,6 +585,106 @@ body {
 	transform: scale(1);
 }
 
+#timelineBox {
+	width: 100%;
+	max-width: 600px;
+	margin-top: 12px;
+	opacity: 0;
+	transform: translateY(8px);
+	transition: all 0.5s ease 0.2s;
+}
+.main-stage.show #timelineBox {
+	opacity: 1;
+	transform: translateY(0);
+}
+.track-timeline {
+	border: 1px solid var(--border-col);
+	border-radius: 12px;
+	overflow: hidden;
+	background: var(--glass-bg);
+	font-size: 0.62rem;
+	font-weight: 700;
+}
+.tl-elev {
+	height: 26px;
+	background: #2a2438;
+}
+.tl-elev-svg {
+	width: 100%;
+	height: 100%;
+	display: block;
+}
+.tl-row {
+	position: relative;
+	height: 22px;
+	display: block;
+	border-top: 1px solid var(--border-col);
+}
+.tl-seg {
+	position: absolute;
+	top: 0;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	white-space: nowrap;
+	color: #1a1020;
+	border-right: 1px solid rgba(255,255,255,0.25);
+	padding: 0 2px;
+	font-size: 0.6rem;
+	text-overflow: ellipsis;
+}
+.seg-straight { background: #a8d8f0; }
+.seg-corner { color: #3a2a1a; }
+.slope-up { background: #f0a8a8; }
+.slope-down { background: #8ad8c8; }
+.slope-none { background: #888; color: #eee; }
+.tl-phases { height: 24px; }
+.seg-phase { color: #1a1020; text-shadow: 0 1px 0 rgba(255,255,255,0.3); }
+.tl-ruler {
+	position: relative;
+	height: 14px;
+	border-top: 1px solid var(--border-col);
+	background: #eef4fb;
+	color: #334;
+	font-size: 0.55rem;
+}
+.tl-slopes {
+	overflow: visible;
+}
+.tl-mark {
+	position: absolute;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	font-size: 0.55rem;
+	color: #1a1020;
+	background: rgba(255, 255, 255, 0.6);
+	padding: 0 3px;
+	border-radius: 3px;
+	pointer-events: none;
+}
+.tl-ruler span {
+	position: absolute;
+	transform: translateX(-50%);
+	top: 1px;
+}
+.tl-ruler {
+	position: relative;
+	height: 14px;
+	border-top: 1px solid var(--border-col);
+	background: #eef4fb;
+	color: #334;
+	font-size: 0.55rem;
+}
+.tl-legend {
+	text-align: center;
+	padding: 4px;
+	color: var(--text-muted);
+	font-size: 0.6rem;
+	border-top: 1px solid var(--border-col);
+}
+
 .conditions {
 	margin-top: 20px;
 	font-size: 1.5rem;

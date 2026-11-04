@@ -222,6 +222,7 @@ function finalize(finalTrack) {
 	const meta = document.getElementById("resultMeta");
 	const cond = document.getElementById("resultCond");
 	const imgTarget = document.getElementById("imgTarget");
+	const timelineBox = document.getElementById("timelineBox");
 
 	const { season: finalSeason, weather: finalWeather } = generateConditions();
 
@@ -235,6 +236,13 @@ function finalize(finalTrack) {
 	img.addEventListener("error", () => imgTarget.classList.remove("loading"));
 	imgTarget.replaceChildren(img);
 	imgTarget.classList.add("loading");
+
+	if (timelineBox) {
+		const cid = courseIdFromImg(finalTrack.img);
+		const course = cid ? _courseById[cid] : null;
+		if (course) renderTimeline(timelineBox, course);
+		else timelineBox.textContent = "";
+	}
 
 	meta.textContent = "";
 	const badgeData = [
