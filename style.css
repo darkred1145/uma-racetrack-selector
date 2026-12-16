@@ -430,9 +430,9 @@ body {
 	opacity: 0.7;
 }
 
-/* --- UPDATED: Dancing GIF is bigger now --- */
+/* Kokura dance easter egg */
 .kokura-dance {
-	height: 1.5em; /* Increased size to be much more visible */
+	height: 1.5em;
 	width: auto;
 	object-fit: contain;
 	filter: drop-shadow(0 0 10px var(--primary));

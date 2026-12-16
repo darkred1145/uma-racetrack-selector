@@ -24,10 +24,9 @@ for (const [i, entry] of data.entries()) {
 		errors.push(`Entry ${i}: missing or invalid "id"`);
 		continue;
 	}
-	if (!entry.img || typeof entry.img !== "string") {
+	if (typeof entry.img !== "string") {
 		errors.push(`Entry ${i} ("${entry.id}"): missing or invalid "img"`);
-	}
-	if (!entry.img.startsWith("http")) {
+	} else if (!entry.img.startsWith("http")) {
 		errors.push(`Entry ${i} ("${entry.id}"): img URL must start with http`);
 	}
 	if (seen.has(entry.id)) {

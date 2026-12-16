@@ -55,9 +55,7 @@ const weatherProfiles = {
 };
 
 function getWeightedWeather(availableWeatherKeys) {
-	const mode = document.getElementById("weatherMode")
-		? document.getElementById("weatherMode").value
-		: "favored";
+	const mode = document.getElementById("weatherMode")?.value ?? "favored";
 	const profile = weatherProfiles[mode];
 	const currentPool = availableWeatherKeys.map((w) => ({
 		value: w,
@@ -81,11 +79,8 @@ function parseTracks(data) {
 		const surface = parts[1];
 		const distance = parts[2];
 		const category = (line.match(/\((.*?)\)/) || [])[1] || "";
-		let fullDirection = "Right";
-		if (line.includes("Left")) fullDirection = "Left";
-		if (line.includes("Stretch")) fullDirection = "Stretch";
 		const dirMatch = line.match(/(Right|Left|Stretch)[/\w\u2192]*/);
-		if (dirMatch) fullDirection = dirMatch[0];
+		const fullDirection = dirMatch ? dirMatch[0] : "Right";
 		const maxRunners = (line.match(/Max Runners:\s*(\d+)/) || [])[1];
 		return {
 			name: `${location === "SantaAnita" ? "Santa Anita" : location} ${surface} ${distance}`,
@@ -135,9 +130,8 @@ function startRoll() {
 	const cat = getCheckedValues("catFilter");
 	const dir = getCheckedValues("dirFilter");
 	const caps = getCheckedValues("capFilter").map(Number);
-	const showUpcoming = document.getElementById("upcomingToggle")
-		? document.getElementById("upcomingToggle").checked
-		: false;
+	const showUpcoming =
+		document.getElementById("upcomingToggle")?.checked ?? false;
 
 	const pool = allTracks.filter(
 		(t) =>
@@ -494,39 +488,35 @@ function saveStateToURL() {
 function loadStateFromURL() {
 	const hash = location.hash.slice(1);
 	if (!hash) return;
-	try {
-		const params = new URLSearchParams(hash);
+	const params = new URLSearchParams(hash);
 
-		const setChecks = (id, key) => {
-			const val = params.get(key);
-			if (!val) return;
-			const vals = val.split(",");
-			document.querySelectorAll(`#${id} input`).forEach((cb) => {
-				cb.checked = vals.includes(cb.value);
-			});
-		};
+	const setChecks = (id, key) => {
+		const val = params.get(key);
+		if (!val) return;
+		const vals = val.split(",");
+		document.querySelectorAll(`#${id} input`).forEach((cb) => {
+			cb.checked = vals.includes(cb.value);
+		});
+	};
 
-		setChecks("terrainFilter", "t");
-		setChecks("catFilter", "c");
-		setChecks("dirFilter", "d");
-		setChecks("capFilter", "p");
+	setChecks("terrainFilter", "t");
+	setChecks("catFilter", "c");
+	setChecks("dirFilter", "d");
+	setChecks("capFilter", "p");
 
-		const theme = params.get("m");
-		if (theme) {
-			const el = document.getElementById("themeSelect");
-			if (el) {
-				el.value = theme;
-				changeTheme();
-			}
+	const theme = params.get("m");
+	if (theme) {
+		const el = document.getElementById("themeSelect");
+		if (el) {
+			el.value = theme;
+			changeTheme();
 		}
+	}
 
-		const weather = params.get("w");
-		if (weather) {
-			const el = document.getElementById("weatherMode");
-			if (el) el.value = weather;
-		}
-	} catch (e) {
-		/* ignore malformed URLs */
+	const weather = params.get("w");
+	if (weather) {
+		const el = document.getElementById("weatherMode");
+		if (el) el.value = weather;
 	}
 }
 
@@ -543,21 +533,15 @@ function checkStartupEvent() {
 // --- STATE MANAGEMENT ---
 function saveState() {
 	const state = {
-		theme: document.getElementById("themeSelect")
-			? document.getElementById("themeSelect").value
-			: "default",
+		theme: document.getElementById("themeSelect")?.value ?? "default",
 		terrain: getCheckedValues("terrainFilter"),
 		cat: getCheckedValues("catFilter"),
 		dir: getCheckedValues("dirFilter"),
 		caps: getCheckedValues("capFilter"),
 		muted: isMuted,
-		upcoming: document.getElementById("upcomingToggle")
-			? document.getElementById("upcomingToggle").checked
-			: false,
+		upcoming: document.getElementById("upcomingToggle")?.checked ?? false,
 		unlocked: unlockedThemes,
-		weatherMode: document.getElementById("weatherMode")
-			? document.getElementById("weatherMode").value
-			: "favored",
+		weatherMode: document.getElementById("weatherMode")?.value ?? "favored",
 	};
 	localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
 	saveStateToURL();

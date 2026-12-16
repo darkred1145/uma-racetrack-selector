@@ -17,6 +17,7 @@ function courseIdFromImg(img) {
 function renderTimeline(container, course) {
 	if (!container || !course) return;
 	const L = course.length;
+	const slopes = course.slopes || [];
 	const pct = (v) => `${((v / L) * 100).toFixed(3)}%`;
 	const phaseNames = ["Opening leg", "Middle leg", "Final leg", "Last spurt"];
 	const phaseColors = ["#22a06b", "#e8c832", "#d84a6e", "#b84a8a"];
@@ -41,9 +42,7 @@ function renderTimeline(container, course) {
 	// elevation in metres along the course
 	const samples = [{ m: 0, e: 0 }];
 	let elevM = 0;
-	for (const s of [...(course.slopes || [])].sort(
-		(a, b) => a.start - b.start,
-	)) {
+	for (const s of [...slopes].sort((a, b) => a.start - b.start)) {
 		if (s.start > samples[samples.length - 1].m) {
 			samples.push({ m: s.start, e: elevM });
 		}
@@ -85,7 +84,7 @@ function renderTimeline(container, course) {
 
 	const slopeRow = document.createElement("div");
 	slopeRow.className = "tl-row tl-slopes";
-	for (const s of course.slopes || []) {
+	for (const s of slopes) {
 		const b = document.createElement("div");
 		b.style.left = pct(s.start);
 		b.style.width = pct(s.end - s.start);
@@ -95,7 +94,7 @@ function renderTimeline(container, course) {
 		slopeRow.appendChild(b);
 	}
 	const marks = new Set();
-	for (const s of course.slopes || []) {
+	for (const s of slopes) {
 		marks.add(s.start);
 		marks.add(s.end);
 	}
@@ -106,7 +105,7 @@ function renderTimeline(container, course) {
 		lab.textContent = `${m}m`;
 		slopeRow.appendChild(lab);
 	}
-	if (!(course.slopes || []).length) {
+	if (!slopes.length) {
 		const empty = document.createElement("div");
 		empty.className = "tl-seg slope-none";
 		empty.style.left = "0";
