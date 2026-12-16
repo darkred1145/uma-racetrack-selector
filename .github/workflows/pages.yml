@@ -32,7 +32,7 @@ jobs:
       - name: Validate track data
         run: node scripts/validate.js
 
-  deploy:
+  build:
     needs: validate
     runs-on: ubuntu-latest
     steps:
@@ -44,6 +44,11 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: "."
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
