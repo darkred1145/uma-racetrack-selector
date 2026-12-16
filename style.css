@@ -450,6 +450,19 @@ body {
 	filter: blur(5px);
 	opacity: 0.7;
 }
+.track-display.title-swap {
+	animation: titleSwap 0.3s ease;
+}
+@keyframes titleSwap {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
 
 /* Kokura dance easter egg */
 .kokura-dance {
@@ -498,6 +511,29 @@ body {
 	border: 1px solid var(--primary);
 	color: var(--primary);
 	background: var(--chip-bg);
+	animation: badgePop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) backwards;
+}
+.badge:nth-child(2) {
+	animation-delay: 0.05s;
+}
+.badge:nth-child(3) {
+	animation-delay: 0.1s;
+}
+.badge:nth-child(4) {
+	animation-delay: 0.15s;
+}
+.badge:nth-child(5) {
+	animation-delay: 0.2s;
+}
+@keyframes badgePop {
+	from {
+		opacity: 0;
+		transform: scale(0.7);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
 }
 .badge.highlight {
 	background: var(--primary);
@@ -829,6 +865,22 @@ body {
 }
 .roll-btn:disabled::after {
 	display: none;
+}
+.btn-label {
+	display: inline-block;
+}
+.btn-label.swap {
+	animation: labelSwap 0.25s ease;
+}
+@keyframes labelSwap {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
 }
 
 .credits {

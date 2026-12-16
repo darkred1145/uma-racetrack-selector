@@ -152,6 +152,24 @@ function shakeElement(el) {
 	});
 }
 
+function setRollLabel(text) {
+	const label = document.getElementById("rollLabel");
+	if (!label) return;
+	label.textContent = text;
+	label.classList.remove("swap");
+	void label.offsetWidth;
+	label.classList.add("swap");
+}
+
+function setResultTitle(text, animate) {
+	const title = document.getElementById("resultTitle");
+	title.textContent = text;
+	if (!animate) return;
+	title.classList.remove("title-swap");
+	void title.offsetWidth;
+	title.classList.add("title-swap");
+}
+
 function startRoll() {
 	if (!isMuted) SoundController.init();
 	const btn = document.getElementById("rollBtn");
@@ -176,7 +194,7 @@ function startRoll() {
 	);
 
 	if (pool.length === 0) {
-		title.textContent = "NO MATCHES";
+		setResultTitle("NO MATCHES", true);
 		document.getElementById("resultMeta").textContent =
 			"Loosen a filter or two, then roll again.";
 		stage.classList.remove("show");
@@ -184,7 +202,7 @@ function startRoll() {
 	}
 
 	btn.disabled = true;
-	btn.textContent = "GATE IN...";
+	setRollLabel("GATE IN...");
 	stage.classList.remove("show");
 	stage.classList.add("rolling");
 	imgTarget.innerHTML = "";
@@ -255,7 +273,7 @@ function finalize(finalTrack) {
 	const { season: finalSeason, weather: finalWeather } = generateConditions();
 
 	stage.classList.remove("rolling");
-	title.textContent = finalTrack.name;
+	setResultTitle(finalTrack.name, true);
 
 	const img = document.createElement("img");
 	img.src = finalTrack.img;
@@ -311,7 +329,7 @@ function finalize(finalTrack) {
 
 	setTimeout(() => {
 		btn.disabled = false;
-		btn.textContent = "ROLL TRACK";
+		setRollLabel("ROLL TRACK");
 	}, 800);
 }
 
