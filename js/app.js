@@ -142,6 +142,16 @@ function showToast(message, kind) {
 	toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
+function shakeElement(el) {
+	if (!el) return;
+	el.classList.remove("shake");
+	void el.offsetWidth;
+	el.classList.add("shake");
+	el.addEventListener("animationend", () => el.classList.remove("shake"), {
+		once: true,
+	});
+}
+
 function startRoll() {
 	if (!isMuted) SoundController.init();
 	const btn = document.getElementById("rollBtn");
@@ -212,6 +222,7 @@ function triggerManualSearch() {
 
 		setTimeout(() => finalize(track), 200);
 	} else {
+		shakeElement(searchInput);
 		showToast("Track not found. Check spelling or pick from the list.");
 	}
 }
@@ -249,9 +260,14 @@ function finalize(finalTrack) {
 	const img = document.createElement("img");
 	img.src = finalTrack.img;
 	img.alt = finalTrack.name;
-	img.addEventListener("load", () => imgTarget.classList.remove("loading"));
-	img.addEventListener("error", () => imgTarget.classList.remove("loading"));
+	const revealImg = () => {
+		imgTarget.classList.remove("loading");
+		imgTarget.classList.add("loaded");
+	};
+	img.addEventListener("load", revealImg);
+	img.addEventListener("error", revealImg);
 	imgTarget.replaceChildren(img);
+	imgTarget.classList.remove("loaded");
 	imgTarget.classList.add("loading");
 
 	if (timelineBox) {

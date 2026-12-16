@@ -322,9 +322,10 @@ body {
 	display: none;
 }
 .chip span {
+	position: relative;
 	display: flex;
 	justify-content: center;
-	padding: 6px 14px;
+	padding: 6px 14px 6px 26px;
 	background: var(--chip-bg);
 	border: 1px solid transparent;
 	border-radius: 50px;
@@ -332,6 +333,26 @@ body {
 	font-weight: 600;
 	transition: all 0.2s;
 	color: var(--text-muted);
+}
+.chip span::before {
+	content: "";
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	width: 4px;
+	height: 8px;
+	margin-top: -5px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg) scale(0);
+	opacity: 0;
+	transition:
+		transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+		opacity 0.15s ease;
+}
+.chip input:checked + span::before {
+	transform: rotate(45deg) scale(1);
+	opacity: 1;
 }
 .chip:hover span {
 	border-color: var(--primary);
@@ -579,6 +600,15 @@ body {
 	width: 100%;
 	height: 100%;
 	object-fit: contain;
+	opacity: 0;
+	transform: scale(1.02);
+	transition:
+		opacity 0.3s ease,
+		transform 0.3s ease;
+}
+#imgTarget.loaded img {
+	opacity: 1;
+	transform: scale(1);
 }
 .main-stage.show .track-img-container {
 	opacity: 1;
@@ -708,7 +738,7 @@ body {
 	position: fixed;
 	bottom: 24px;
 	left: 50%;
-	transform: translate(-50%, 12px);
+	transform: translate(-50%, 12px) scale(0.96);
 	max-width: min(420px, calc(100vw - 32px));
 	padding: 12px 20px;
 	border-radius: 999px;
@@ -730,7 +760,7 @@ body {
 }
 .toast.show {
 	opacity: 1;
-	transform: translate(-50%, 0);
+	transform: translate(-50%, 0) scale(1);
 }
 .toast.secret {
 	border-color: var(--accent);
@@ -886,6 +916,29 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	position: relative;
+}
+.mute-icon {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition:
+		opacity 0.2s ease,
+		transform 0.2s ease;
+}
+.mute-icon.sound-off {
+	opacity: 0;
+	transform: scale(0.5) rotate(-20deg);
+}
+.icon-btn.muted .mute-icon.sound-on {
+	opacity: 0;
+	transform: scale(0.5) rotate(20deg);
+}
+.icon-btn.muted .mute-icon.sound-off {
+	opacity: 1;
+	transform: scale(1) rotate(0);
 }
 .icon-btn:hover {
 	background: var(--chip-bg);
@@ -918,6 +971,28 @@ body {
 	.rolling .gate-door.right {
 		transform: scaleX(1);
 	}
+}
+
+@keyframes shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	20% {
+		transform: translateX(-4px);
+	}
+	40% {
+		transform: translateX(4px);
+	}
+	60% {
+		transform: translateX(-3px);
+	}
+	80% {
+		transform: translateX(3px);
+	}
+}
+.shake {
+	animation: shake 0.25s ease;
 }
 
 /* --- FOCUS VISIBLE --- */

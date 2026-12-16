@@ -78,7 +78,7 @@ function toggleMute() {
 function updateMuteIcon() {
 	const btn = document.getElementById("muteBtn");
 	if (btn) {
-		btn.innerText = isMuted ? "🔇" : "🔊";
-		btn.style.opacity = isMuted ? "0.5" : "1";
+		btn.classList.toggle("muted", isMuted);
+		btn.setAttribute("aria-label", isMuted ? "Unmute Sound" : "Mute Sound");
 	}
 }
