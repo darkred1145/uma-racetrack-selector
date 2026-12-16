@@ -3,8 +3,9 @@
   "version": "1.0.0",
   "description": "A fan-made tool to randomize racetracks and conditions.",
   "scripts": {
-    "lint": "npx @biomejs/biome check style.css js/ index.html",
-    "lint:fix": "npx @biomejs/biome check --fix style.css js/ index.html"
+    "lint": "npx @biomejs/biome check style.css js/ scripts/ tests/ index.html playwright.config.js",
+    "lint:fix": "npx @biomejs/biome check --fix style.css js/ scripts/ tests/ index.html playwright.config.js",
+    "test": "playwright test"
   },
   "repository": {
     "type": "git",
@@ -12,6 +13,7 @@
   },
   "license": "GPL-3.0",
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11"
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.0"
   }
 }
