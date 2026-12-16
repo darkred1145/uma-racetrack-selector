@@ -108,6 +108,12 @@ function getCheckedValues(id) {
 	);
 }
 
+function setCheckedValues(id, values) {
+	document.querySelectorAll(`#${id} input`).forEach((cb) => {
+		cb.checked = values.includes(cb.value);
+	});
+}
+
 function populateSearchDatalist() {
 	const datalist = document.getElementById("trackDatalist");
 	if (!datalist) return;
@@ -117,6 +123,23 @@ function populateSearchDatalist() {
 		opt.value = t.name;
 		datalist.appendChild(opt);
 	});
+}
+
+// --- TOAST ---
+let toastTimer = null;
+function showToast(message, kind) {
+	let toast = document.getElementById("toast");
+	if (!toast) {
+		toast = document.createElement("div");
+		toast.id = "toast";
+		toast.setAttribute("role", "status");
+		toast.setAttribute("aria-live", "polite");
+		document.body.appendChild(toast);
+	}
+	toast.textContent = message;
+	toast.className = kind ? `toast show ${kind}` : "toast show";
+	clearTimeout(toastTimer);
+	toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
 }
 
 function startRoll() {
@@ -144,6 +167,8 @@ function startRoll() {
 
 	if (pool.length === 0) {
 		title.innerText = "NO MATCHES";
+		document.getElementById("resultMeta").textContent =
+			"Loosen a filter or two, then roll again.";
 		stage.classList.remove("show");
 		return;
 	}
@@ -187,9 +212,7 @@ function triggerManualSearch() {
 
 		setTimeout(() => finalize(track), 200);
 	} else {
-		alert(
-			"Track not found! Check your spelling or select from the dropdown list.",
-		);
+		showToast("Track not found. Check spelling or pick from the list.");
 	}
 }
 
@@ -378,7 +401,7 @@ function unlockTheme(themeId, themeName) {
 		opt.innerText = themeName;
 		select.appendChild(opt);
 		if (!unlockedThemes.includes(themeId)) {
-			alert(`🎉 Unlocked Secret Theme: ${themeName}!`);
+			showToast(`🎉 Secret theme unlocked: ${themeName}`, "secret");
 		}
 	}
 	if (!unlockedThemes.includes(themeId)) {
@@ -492,11 +515,7 @@ function loadStateFromURL() {
 
 	const setChecks = (id, key) => {
 		const val = params.get(key);
-		if (!val) return;
-		const vals = val.split(",");
-		document.querySelectorAll(`#${id} input`).forEach((cb) => {
-			cb.checked = vals.includes(cb.value);
-		});
+		if (val) setCheckedValues(id, val.split(","));
 	};
 
 	setChecks("terrainFilter", "t");
@@ -581,10 +600,7 @@ function loadState() {
 		if (state.theme) changeTheme();
 
 		const setChecks = (id, values) => {
-			if (!values) return;
-			document.querySelectorAll(`#${id} input`).forEach((cb) => {
-				cb.checked = values.includes(cb.value);
-			});
+			if (values) setCheckedValues(id, values);
 		};
 		setChecks("terrainFilter", state.terrain);
 		setChecks("catFilter", state.cat);
