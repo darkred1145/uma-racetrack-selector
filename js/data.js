@@ -488,7 +488,7 @@ const rawData = [
 		upcoming: true,
 	},
 	{
-		id: "Longchamp Turf 2400m (Medium) Left Max Runners:18",
+		id: "Longchamp Turf 2400m (Medium) Right Max Runners:18",
 		img: "https://media.gametora.com/umamusume/racetrack/history/pre_2nd_anni/full/en/10201/11203.png",
 		upcoming: true,
 	},
