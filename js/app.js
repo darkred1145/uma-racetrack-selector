@@ -136,10 +136,28 @@ function showToast(message, kind) {
 		toast.setAttribute("aria-live", "polite");
 		document.body.appendChild(toast);
 	}
-	toast.textContent = message;
-	toast.className = kind ? `toast show ${kind}` : "toast show";
+	toast.textContent = "";
+	if (kind === "secret" || kind === "success") {
+		toast.appendChild(makeCheckIcon());
+	}
+	toast.appendChild(document.createTextNode(message));
+	toast.className = "toast";
+	void toast.offsetWidth;
+	toast.classList.add("show");
+	if (kind) toast.classList.add(kind);
 	clearTimeout(toastTimer);
 	toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+}
+
+function makeCheckIcon() {
+	const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+	svg.setAttribute("viewBox", "0 0 16 16");
+	svg.setAttribute("class", "toast-check");
+	svg.setAttribute("aria-hidden", "true");
+	const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+	path.setAttribute("d", "M3 8.5 L6.5 12 L13 4.5");
+	svg.appendChild(path);
+	return svg;
 }
 
 function shakeElement(el) {
@@ -165,6 +183,18 @@ function setResultTitle(text, animate) {
 	const title = document.getElementById("resultTitle");
 	title.textContent = text;
 	if (!animate) return;
+	title.textContent = "";
+	const words = document.createElement("span");
+	words.className = "title-words";
+	text.split(" ").forEach((word, i) => {
+		const span = document.createElement("span");
+		span.className = "word";
+		span.textContent = word;
+		span.style.animationDelay = `${i * 45}ms`;
+		words.appendChild(span);
+		words.appendChild(document.createTextNode(" "));
+	});
+	title.appendChild(words);
 	title.classList.remove("title-swap");
 	void title.offsetWidth;
 	title.classList.add("title-swap");
@@ -367,6 +397,9 @@ function fireConfetti() {
 	const ctx = canvas.getContext("2d");
 	canvas.width = window.innerWidth;
 	canvas.height = window.innerHeight;
+	const rect = document.getElementById("rollBtn")?.getBoundingClientRect();
+	const originX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+	const originY = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
 	const style = getComputedStyle(document.documentElement);
 	const colors = [
 		style.getPropertyValue("--primary").trim(),
@@ -375,8 +408,8 @@ function fireConfetti() {
 		"#fff",
 	];
 	const particles = Array.from({ length: 60 }, () => ({
-		x: window.innerWidth / 2,
-		y: window.innerHeight / 2,
+		x: originX,
+		y: originY,
 		r: Math.random() * 6 + 2,
 		dx: (Math.random() - 0.5) * 20,
 		dy: (Math.random() - 0.5) * 20,
