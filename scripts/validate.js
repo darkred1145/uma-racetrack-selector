@@ -16,7 +16,6 @@ if (!Array.isArray(data)) {
 
 const VALID_SURFACES = ["Turf", "Dirt"];
 const VALID_CATEGORIES = ["Sprint", "Mile", "Medium", "Long"];
-const VALID_DIRECTIONS = ["Right", "Left", "Stretch"];
 
 const seen = new Set();
 for (const [i, entry] of data.entries()) {
@@ -47,9 +46,13 @@ for (const [i, entry] of data.entries()) {
 
 	const catMatch = line.match(/\((.*?)\)/);
 	if (!catMatch) {
-		errors.push(`Entry ${i}: missing category (Sprint/Mile/Medium/Long) in "${entry.id}"`);
+		errors.push(
+			`Entry ${i}: missing category (Sprint/Mile/Medium/Long) in "${entry.id}"`,
+		);
 	} else if (!VALID_CATEGORIES.includes(catMatch[1])) {
-		errors.push(`Entry ${i}: unknown category "${catMatch[1]}" in "${entry.id}"`);
+		errors.push(
+			`Entry ${i}: unknown category "${catMatch[1]}" in "${entry.id}"`,
+		);
 	}
 
 	const dirMatch = line.match(/(Right|Left|Stretch)/);
@@ -61,16 +64,23 @@ for (const [i, entry] of data.entries()) {
 	if (!runnerMatch) {
 		errors.push(`Entry ${i}: missing "Max Runners" in "${entry.id}"`);
 	} else {
-		const runners = Number.parseInt(runnerMatch[1]);
+		const runners = Number.parseInt(runnerMatch[1], 10);
 		if (runners < 12 || runners > 18) {
-			errors.push(`Entry ${i}: unusual max runners ${runners} in "${entry.id}"`);
+			errors.push(
+				`Entry ${i}: unusual max runners ${runners} in "${entry.id}"`,
+			);
 		}
 	}
 }
 
 const ASSETS = [
-	"icon.png", "social-preview.png", "style.css", "index.html",
-	"js/data.js", "js/audio.js", "js/app.js",
+	"icon.png",
+	"social-preview.png",
+	"style.css",
+	"index.html",
+	"js/data.js",
+	"js/audio.js",
+	"js/app.js",
 ];
 for (const asset of ASSETS) {
 	if (!existsSync(asset)) {
@@ -86,7 +96,9 @@ function report() {
 		}
 		process.exit(1);
 	}
-	console.log(`\u2713 ${data.length} tracks validated, all local assets present`);
+	console.log(
+		`\u2713 ${data.length} tracks validated, all local assets present`,
+	);
 }
 
 report();

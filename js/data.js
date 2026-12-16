@@ -1,3 +1,4 @@
+// biome-ignore-all lint/correctness/noUnusedVariables: cross-file globals via <script> tags
 const rawData = [
 	{
 		id: "Sapporo Turf 2600m (Long) Right Max Runners:14",

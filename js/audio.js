@@ -68,6 +68,7 @@ const SoundController = {
 	},
 };
 
+// biome-ignore lint/correctness/noUnusedVariables: called from app.js via <script> tags
 function toggleMute() {
 	isMuted = !isMuted;
 	localStorage.setItem("uma_mute", isMuted);

@@ -530,7 +530,7 @@ function triggerNiceNatureEvent() {
 			setTimeout(() => container.remove(), 300);
 		};
 		if (playPromise !== undefined) {
-			playPromise.catch((error) => {
+			playPromise.catch(() => {
 				setTimeout(() => {
 					img.style.transform = "scale(0)";
 					setTimeout(() => container.remove(), 300);
