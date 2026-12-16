@@ -176,7 +176,7 @@ function startRoll() {
 	);
 
 	if (pool.length === 0) {
-		title.innerText = "NO MATCHES";
+		title.textContent = "NO MATCHES";
 		document.getElementById("resultMeta").textContent =
 			"Loosen a filter or two, then roll again.";
 		stage.classList.remove("show");
@@ -184,7 +184,7 @@ function startRoll() {
 	}
 
 	btn.disabled = true;
-	btn.innerText = "GATE IN...";
+	btn.textContent = "GATE IN...";
 	stage.classList.remove("show");
 	stage.classList.add("rolling");
 	imgTarget.innerHTML = "";
@@ -193,7 +193,7 @@ function startRoll() {
 	const maxIter = 25;
 	let speed = 50;
 	function step() {
-		title.innerText = pool[Math.floor(Math.random() * pool.length)].name;
+		title.textContent = pool[Math.floor(Math.random() * pool.length)].name;
 		SoundController.playTick();
 		if (counter < maxIter) {
 			counter++;
@@ -255,7 +255,7 @@ function finalize(finalTrack) {
 	const { season: finalSeason, weather: finalWeather } = generateConditions();
 
 	stage.classList.remove("rolling");
-	title.innerText = finalTrack.name;
+	title.textContent = finalTrack.name;
 
 	const img = document.createElement("img");
 	img.src = finalTrack.img;
@@ -311,7 +311,7 @@ function finalize(finalTrack) {
 
 	setTimeout(() => {
 		btn.disabled = false;
-		btn.innerText = "ROLL TRACK";
+		btn.textContent = "ROLL TRACK";
 	}, 800);
 }
 
@@ -414,7 +414,7 @@ function unlockTheme(themeId, themeName) {
 	if (!select.querySelector(`option[value="${themeId}"]`)) {
 		const opt = document.createElement("option");
 		opt.value = themeId;
-		opt.innerText = themeName;
+		opt.textContent = themeName;
 		select.appendChild(opt);
 		if (!unlockedThemes.includes(themeId)) {
 			showToast(`🎉 Secret theme unlocked: ${themeName}`, "secret");
@@ -595,7 +595,7 @@ function loadState() {
 				if (select && !select.querySelector(`option[value="${themeId}"]`)) {
 					const opt = document.createElement("option");
 					opt.value = themeId;
-					opt.innerText = SECRET_THEMES_INFO[themeId] || themeId;
+					opt.textContent = SECRET_THEMES_INFO[themeId] || themeId;
 					select.appendChild(opt);
 				}
 			});
